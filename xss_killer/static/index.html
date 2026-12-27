@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>XSS Killer Local</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+<main>
+  <h1>XSS Killer Local</h1>
+  <p class="warning">Loopback targets only. Use the bundled vulnerable lab or systems you explicitly own and are authorized to test.</p>
+  <form id="scan-form">
+    <label>Target
+      <input id="target" value="http://127.0.0.1:8081" required>
+    </label>
+    <label>Mode
+      <select id="mode">
+        <option value="full">Passive discovery + active XSS scan</option>
+        <option value="passive">Passive discovery only</option>
+        <option value="active">Active XSS scan</option>
+      </select>
+    </label>
+    <div class="grid">
+      <label>Max pages <input id="max-pages" type="number" value="50" min="1" max="200"></label>
+      <label>Max depth <input id="max-depth" type="number" value="3" min="1" max="5"></label>
+      <label>Max requests <input id="max-requests" type="number" value="100" min="1" max="500"></label>
+    </div>
+    <label class="checkbox"><input id="confirm" type="checkbox" required> I confirm that this target is authorized for testing.</label>
+    <label class="checkbox"><input id="browser-validation" type="checkbox" checked> Confirm execution in headless Chromium and capture screenshots.</label>
+    <label>Custom payloads
+      <textarea id="custom-payloads" rows="5" placeholder="<img src=x onerror=\"window.__xss_killer_canary='__CANARY__'\">"></textarea>
+    </label>
+    <p class="hint">One payload per line. Each active payload must contain <code>__CANARY__</code>; it is replaced with a unique value.</p>
+    <button id="start" type="submit">Start scan</button>
+  </form>
+  <p id="status" role="status"></p>
+  <section id="summary" hidden></section>
+  <section id="errors"></section>
+  <section id="findings"></section>
+  <section id="endpoints"></section>
+</main>
+<script src="/static/app.js" defer></script>
+</body>
+</html>
