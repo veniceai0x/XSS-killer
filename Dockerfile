@@ -2,17 +2,19 @@ FROM python:3.12-slim
 
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
-    PLAYWRIGHT_BROWSERS_PATH=/ms-playwright
+    PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH=/usr/bin/chromium
 
 WORKDIR /app
 
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends libatomic1 chromium \
+    && rm -rf /var/lib/apt/lists/*
+
 COPY requirements.txt ./
 RUN pip install --no-cache-dir -r requirements.txt \
-    && playwright install --with-deps chromium \
     && useradd --create-home xss \
     && mkdir -p /data \
-    && chown -R xss:xss /app /data \
-    && chmod -R a+rX /ms-playwright
+    && chown -R xss:xss /app /data
 
 COPY xss_killer ./xss_killer
 

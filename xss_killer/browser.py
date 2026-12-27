@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import os
 import re
 import uuid
 from dataclasses import dataclass
@@ -29,7 +30,11 @@ class BrowserValidator:
         destination.parent.mkdir(parents=True, exist_ok=True)
         try:
             with sync_playwright() as playwright:
-                browser = playwright.chromium.launch(headless=True, args=["--no-sandbox"])
+                launch_options = {"headless": True, "args": ["--no-sandbox"]}
+                executable_path = os.environ.get("PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH")
+                if executable_path:
+                    launch_options["executable_path"] = executable_path
+                browser = playwright.chromium.launch(**launch_options)
                 context = browser.new_context()
                 page = context.new_page()
                 page.route("**/*", lambda route: route.abort())
