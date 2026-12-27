@@ -1,0 +1,11 @@
+services:
+  xss-killer:
+    build: .
+    network_mode: host
+    init: true
+    restart: unless-stopped
+    environment:
+      XSS_KILLER_DATA_DIR: /data
+      XSS_KILLER_LAB_ENABLED: "1"
+    volumes:
+      - ./results:/data
