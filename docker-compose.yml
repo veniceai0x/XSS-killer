@@ -8,4 +8,7 @@ services:
       XSS_KILLER_DATA_DIR: /data
       XSS_KILLER_LAB_ENABLED: "1"
     volumes:
-      - ./results:/data
+      - xss-killer-results:/data
+
+volumes:
+  xss-killer-results:
